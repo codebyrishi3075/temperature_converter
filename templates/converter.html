@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/static/ajax_script.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Temperature Converter From Celsius → Fahrenheit</h1>
+        <form method="POST" id="temp-form">
+            {% csrf_token %}
+            <div>
+                <label for="num">Enter The Temperature In Celsius</label>
+                <input type="text" name="num" id="num" placeholder="Enter The Temp °C">
+                <span id="num-error"></span>
+            </div>
+            <p>Click the button to convert.</p>
+            <button type="submit" id="check_btn">Convert Temp.</button>
+        </form>
+        <div id="result"></div>
+    </div>
+</body>
+</html>
